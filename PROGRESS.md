@@ -50,6 +50,12 @@ Implemented synthetic invoice validator, explicit acceptance fixture suite, cura
 - Managed Docker reported Cgroup v2 with driver `none` and memory, PID and CPU quota limits unavailable. Bubblewrap exited 1 when setting up its UID map with a read-only filesystem. No arbitrary candidate ran. See `docs/EXTERNAL_EVALUATION.md` for the acceptance checks for another runtime and the reviewer handoff.
 - Wrote a pilot draft in `docs/PILOT_DRAFT.md`, proposing ten scheduled attempts across five tickets and two arms. No independent holdouts were created, no trial registration was finalized and no agent trials were run.
 
+## 2026-12-11 — Browser demo deployed
+
+- Deployed the owner-only LocaleGuard demo at https://localeguard-demo.jzw44g.chatgpt.site. Sites reported deployment `appgdep_6b1c5177ac3881919fa454026b8a37cc` succeeded. The separate Site source is under `/workspace/sites/localeguard-demo` at commit `6c586e2a5ee2ff599b7efe965a73fede2fbe0309`.
+- The demo compares the original and updated LG-001 policy locally in the browser. Node checks matched all 20 Python fixture results under both policies and two additional exact-decimal threshold cases. The benchmark table derives its counts from the tracked calibration reports.
+- The managed browser preview relay timed out. Visual browser QA remains unverified. The Site demonstrates fictional validation and displays curated calibration results. The candidate runner and study remain gated as documented below.
+
 ## Next task
 
 The queue has no fully unblocked item. Resume LG-005 by validating trusted
