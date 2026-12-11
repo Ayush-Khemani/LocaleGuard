@@ -27,9 +27,14 @@ Implemented synthetic invoice validator, explicit acceptance fixture suite, cura
 - Added six reviewed, single-file unified diffs and a frozen validator snapshot from `cbeb57afcd164615b510a4348592354b8ede14ed` in `localeguard/source_fixtures/`. The source command verifies hashes, replays each bundle in a fresh scratch directory with Git, and evaluates the resulting source. The shipped source is trusted calibration data and is evaluated in-process.
 - `python -m unittest discover -s tests -v` passed 15/15 on Python 3.12.14 and Git 2.56.1, including catalog tampering, exact expected failure IDs, repeated CLI reports and rejection of an external patch argument. `source-benchmark` exited 0 with smoke 0/6 and full 6/6, and the repeated report matched `results/source-calibration.json` byte-for-byte. The original report remained byte-identical with smoke 1/12 and full 12/12. `git diff --check` exited 0.
 
+## 2026-12-11 — LG-007 DONE
+
+- Added `localeguard/impact.py` and source report schema 2. Compared public fixture results with the frozen pre-change policy and independent oracle, recorded per-locale outcomes and stable public oracle provenance. The source reference has three intended HU changes. The exclusive threshold misses two of them. The DE ID leak causes one unintended change in an unaffected locale.
+- `python -m unittest discover -s tests -v` passed 17/17 on Python 3.12.14. Source report generation exited 0 with smoke 0/6 and full 6/6. The original report remained byte-identical with smoke 1/12 and full 12/12. `git diff --check` exited 0.
+
 ## Next task
 
-LG-007 is READY. Compare observed behavior before and after the LG-001 change, by locale, and distinguish correctly applied changes from missed changes and unintended changes. LG-005 requires an explicitly approved candidate execution boundary. LG-006 requires an independent fixture author/reviewer and private storage outside candidate workspaces.
+LG-011 is READY. Add a concise terminal view of locale counts and relevant before, expected and actual output for reviewers. LG-005 requires an explicitly approved candidate execution boundary. LG-006 requires an independent fixture author/reviewer and private storage outside candidate workspaces.
 
 ## Blockers / decisions
 - Real Codex trials require approved execution environment, budget and frozen experiment protocol. This runtime did not invoke Codex.

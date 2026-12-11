@@ -8,6 +8,7 @@ The CLI runs a pure validator against independent fixture expectations and write
 - `mutations.py`: trusted, curated output defects for calibration only.
 - `evaluate.py` compares expected and actual error tuples. It reports exceptions by type and rejects malformed return values with `invalid_candidate_result`.
 - `source_calibration.py` verifies the bundled catalog, frozen source, patches and resulting source by SHA-256. It applies each patch from the same base in a fresh temporary directory. It adapts the independent evaluator's invoice record to the frozen candidate's typed record.
+- `impact.py` compares full-suite outcomes with the frozen original policy and the manually specified acceptance results. It retains before, expected and actual output for each observed or required change and reports evaluator failures separately.
 - `cli.py` accepts built-in candidate IDs and output paths. The source command runs bundled calibration only.
 
 ## Future isolation design

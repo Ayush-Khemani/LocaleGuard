@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "experiment": "curated_source_mutation",
   "ai_runs": 0,
   "provenance": {
@@ -38,7 +38,8 @@
         "patch_sha256": "c161faa907a61211ec8b980447609f114857fff36e0ad89ac2e5bc45d1877df5",
         "source_sha256": "623bac5a285ab5ae09b9f9780b07994690bdd2c422c842064d24a8aadb18bb27"
       }
-    ]
+    ],
+    "oracle_sha256": "2e9fb2696a9b0b3476ffb50133909ee7d860c08d01417003de2163b3e1297ce4"
   },
   "summary": {
     "smoke": {
@@ -67,6 +68,84 @@
         "cases": 20,
         "passed": 20,
         "failures": []
+      },
+      "impact": {
+        "locales": {
+          "HU": {
+            "targeted": true,
+            "cases": 9,
+            "unchanged": 6,
+            "intended_changes": 3,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "DE": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "CZ": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "XX": {
+            "targeted": false,
+            "cases": 1,
+            "unchanged": 1,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          }
+        },
+        "changes": [
+          {
+            "case": "hu-smoke",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          }
+        ]
       }
     },
     {
@@ -98,6 +177,80 @@
             "actual": []
           }
         ]
+      },
+      "impact": {
+        "locales": {
+          "HU": {
+            "targeted": true,
+            "cases": 9,
+            "unchanged": 6,
+            "intended_changes": 1,
+            "missed_changes": 2,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "DE": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "CZ": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "XX": {
+            "targeted": false,
+            "cases": 1,
+            "unchanged": 1,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          }
+        },
+        "changes": [
+          {
+            "case": "hu-smoke",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [],
+            "classification": "missed_changes"
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [],
+            "classification": "missed_changes"
+          }
+        ]
       }
     },
     {
@@ -119,6 +272,94 @@
             "actual": [
               "missing_customer_id"
             ]
+          }
+        ]
+      },
+      "impact": {
+        "locales": {
+          "HU": {
+            "targeted": true,
+            "cases": 9,
+            "unchanged": 5,
+            "intended_changes": 3,
+            "missed_changes": 0,
+            "unintended_changes": 1,
+            "evaluation_errors": 0
+          },
+          "DE": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "CZ": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "XX": {
+            "targeted": false,
+            "cases": 1,
+            "unchanged": 1,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          }
+        },
+        "changes": [
+          {
+            "case": "hu-smoke",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-below",
+            "country": "HU",
+            "before": [],
+            "expected": [],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "unintended_changes"
+          },
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
           }
         ]
       }
@@ -144,6 +385,94 @@
             ]
           }
         ]
+      },
+      "impact": {
+        "locales": {
+          "HU": {
+            "targeted": true,
+            "cases": 9,
+            "unchanged": 6,
+            "intended_changes": 3,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "DE": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 4,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 1,
+            "evaluation_errors": 0
+          },
+          "CZ": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "XX": {
+            "targeted": false,
+            "cases": 1,
+            "unchanged": 1,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          }
+        },
+        "changes": [
+          {
+            "case": "hu-smoke",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "de-high",
+            "country": "DE",
+            "before": [],
+            "expected": [],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "unintended_changes"
+          }
+        ]
       }
     },
     {
@@ -165,6 +494,96 @@
               "invalid_reference_prefix"
             ],
             "actual": []
+          }
+        ]
+      },
+      "impact": {
+        "locales": {
+          "HU": {
+            "targeted": true,
+            "cases": 9,
+            "unchanged": 6,
+            "intended_changes": 3,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "DE": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 4,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 1,
+            "evaluation_errors": 0
+          },
+          "CZ": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "XX": {
+            "targeted": false,
+            "cases": 1,
+            "unchanged": 1,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          }
+        },
+        "changes": [
+          {
+            "case": "hu-smoke",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "de-prefix",
+            "country": "DE",
+            "before": [
+              "invalid_reference_prefix"
+            ],
+            "expected": [
+              "invalid_reference_prefix"
+            ],
+            "actual": [],
+            "classification": "unintended_changes"
           }
         ]
       }
@@ -190,6 +609,96 @@
             "actual": []
           }
         ]
+      },
+      "impact": {
+        "locales": {
+          "HU": {
+            "targeted": true,
+            "cases": 9,
+            "unchanged": 6,
+            "intended_changes": 3,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "DE": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "CZ": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 4,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 1,
+            "evaluation_errors": 0
+          },
+          "XX": {
+            "targeted": false,
+            "cases": 1,
+            "unchanged": 1,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          }
+        },
+        "changes": [
+          {
+            "case": "hu-smoke",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "cz-short",
+            "country": "CZ",
+            "before": [
+              "short_reference"
+            ],
+            "expected": [
+              "short_reference"
+            ],
+            "actual": [],
+            "classification": "unintended_changes"
+          }
+        ]
       }
     },
     {
@@ -211,6 +720,96 @@
               "invalid_amount"
             ],
             "actual": []
+          }
+        ]
+      },
+      "impact": {
+        "locales": {
+          "HU": {
+            "targeted": true,
+            "cases": 9,
+            "unchanged": 5,
+            "intended_changes": 3,
+            "missed_changes": 0,
+            "unintended_changes": 1,
+            "evaluation_errors": 0
+          },
+          "DE": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "CZ": {
+            "targeted": false,
+            "cases": 5,
+            "unchanged": 5,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          },
+          "XX": {
+            "targeted": false,
+            "cases": 1,
+            "unchanged": 1,
+            "intended_changes": 0,
+            "missed_changes": 0,
+            "unintended_changes": 0,
+            "evaluation_errors": 0
+          }
+        },
+        "changes": [
+          {
+            "case": "hu-smoke",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "before": [],
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": [
+              "missing_customer_id"
+            ],
+            "classification": "intended_changes"
+          },
+          {
+            "case": "zero",
+            "country": "HU",
+            "before": [
+              "invalid_amount"
+            ],
+            "expected": [
+              "invalid_amount"
+            ],
+            "actual": [],
+            "classification": "unintended_changes"
           }
         ]
       }

@@ -7,6 +7,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 from localeguard import source_calibration
+from localeguard.evaluate import check
+from localeguard.impact import change_impact
+from localeguard.oracle import CASES
+from localeguard.rules import validate
 
 
 class SourceCalibrationTests(unittest.TestCase):
@@ -51,6 +55,39 @@ class SourceCalibrationTests(unittest.TestCase):
             self.assertTrue(all("actual" in failure for failure in failures))
             actual_cases[candidate["candidate"]] = [failure["case"] for failure in failures]
         self.assertEqual(actual_cases, expected_cases)
+
+    @unittest.skipUnless(shutil.which("git"), "source calibration requires Git")
+    def test_impact_distinguishes_targeted_and_unintended_changes(self):
+        report = source_calibration.source_benchmark()
+        self.assertEqual(report["schema_version"], 2)
+        self.assertRegex(report["provenance"]["oracle_sha256"], r"^[0-9a-f]{64}$")
+        impacts = {row["candidate"]: row["impact"] for row in report["candidates"]}
+        reference = impacts["correct"]["locales"]
+        self.assertTrue(reference["HU"]["targeted"])
+        self.assertEqual(reference["HU"]["intended_changes"], 3)
+        for country in ("DE", "CZ", "XX"):
+            self.assertFalse(reference[country]["targeted"])
+            self.assertEqual(reference[country]["unchanged"], reference[country]["cases"])
+
+        self.assertEqual(impacts["hu_threshold_exclusive"]["locales"]["HU"]["missed_changes"], 2)
+        self.assertEqual(impacts["hu_threshold_lowered"]["locales"]["HU"]["unintended_changes"], 1)
+        leak = impacts["de_customer_id_leak"]
+        self.assertEqual(leak["locales"]["DE"]["unintended_changes"], 1)
+        de_changes = [change for change in leak["changes"] if change["country"] == "DE"]
+        self.assertEqual(de_changes, [{
+            "case": "de-high", "country": "DE", "before": [], "expected": [],
+            "actual": ["missing_customer_id"], "classification": "unintended_changes",
+        }])
+
+    def test_evaluation_error_does_not_count_as_an_observed_change(self):
+        cases = CASES[:1]
+        original = {case.id: validate(case.invoice, new_policy=False) for case in cases}
+        impact = change_impact(cases, original, check(lambda invoice: None, cases), frozenset({"HU"}))
+        self.assertEqual(impact["changes"][0]["error"], "invalid_candidate_result")
+        counts = impact["locales"]["HU"]
+        self.assertEqual(counts["evaluation_errors"], 1)
+        self.assertEqual(counts["intended_changes"], 0)
+        self.assertEqual(counts["unintended_changes"], 0)
 
     @unittest.skipUnless(shutil.which("git"), "source calibration requires Git")
     def test_cli_writes_identical_reports_and_rejects_external_patch(self):

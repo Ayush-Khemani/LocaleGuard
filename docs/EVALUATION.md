@@ -12,6 +12,19 @@ public LG-001 cases. Treat 0/6 smoke and 6/6 full as results for this catalog.
 Some faults overlap conceptually with the output-level benchmark and the two
 counts should not be pooled. [Artifact manifest](../localeguard/source_fixtures/manifest.json)
 
+Source report schema 2 compares each full-suite result with the frozen
+validator running with `new_policy=False`. `provenance.oracle_sha256` hashes
+the ordered public cases, inputs, manually expected codes and smoke membership
+as compact sorted-key JSON with Decimal amounts represented by strings.
+
+Each locale identifies whether LG-001 targets it and counts five exclusive
+outcomes. An unchanged case matches both the original and expected output.
+An intended change matches the expected outcome and differs from the original.
+A missed change preserves the original when a change was required. An
+unintended change differs from both the original and expectation, including
+within a targeted locale. Evaluation errors carry no observed behavior.
+These counts apply only to the fixture inputs in the report.
+
 ## Proposed matched study (not run)
 1. Create at least 4–6 versioned synthetic tickets across several locale changes, including threshold, shared rounding, reference parsing and cross-country isolation. Each starts from a frozen base commit and contains explicit acceptance criteria.
 2. Have a separate reviewer prepare oracle cases and holdouts. Freeze hashes before agent runs. Store holdouts outside each agent workspace, restrict access, and record public-data contamination risk. Do not tune the holdout after observing treatment results.

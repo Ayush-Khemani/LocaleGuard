@@ -1,4 +1,5 @@
 """Reproduce the checked-in source calibration from its frozen artifacts."""
+from dataclasses import asdict
 import hashlib
 import json
 import os
@@ -8,11 +9,14 @@ from tempfile import TemporaryDirectory
 from types import ModuleType
 
 from .evaluate import Validator, calibrate
+from .impact import change_impact
+from .oracle import CASES
 from .rules import Invoice
 
 CATALOG = Path(__file__).with_name("source_fixtures")
 RULES_PATH = Path("localeguard/rules.py")
 MANIFEST_SHA256 = "9ca75964aaf380954097d57942b9fb543f14c9c548fba39c01c10447c75508aa"
+TARGET_LOCALES = frozenset({"HU"})
 
 
 class CalibrationError(Exception):
@@ -48,7 +52,7 @@ def _apply_patch(source: bytes, patch: bytes, name: str) -> bytes:
         return path.read_bytes()
 
 
-def _validator(source: bytes, name: str) -> Validator:
+def _validator(source: bytes, name: str, *, new_policy: bool = True) -> Validator:
     """Load verified, bundled source and adapt the evaluator's Invoice record."""
     module = ModuleType(f"localeguard_fixture_{name}")
     exec(compile(source, str(RULES_PATH), "exec"), module.__dict__)
@@ -56,9 +60,19 @@ def _validator(source: bytes, name: str) -> Validator:
     def validate(invoice: Invoice) -> tuple[str, ...]:
         record = module.Invoice(invoice.country, invoice.currency, invoice.amount,
                                 invoice.reference, invoice.customer_id)
-        return module.validate(record)
+        return module.validate(record, new_policy=new_policy)
 
     return validate
+
+
+def _oracle_sha256() -> str:
+    records = []
+    for case in CASES:
+        record = asdict(case)
+        record["invoice"]["amount"] = str(case.invoice.amount)
+        records.append(record)
+    encoded = json.dumps(records, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def source_benchmark() -> dict:
@@ -76,10 +90,16 @@ def source_benchmark() -> dict:
         _verify_digest(patched, entry["source_sha256"], f"{name} patched source")
         mutants.append((name, _validator(patched, name)))
 
+    report = calibrate(_validator(base, "correct"), mutants)
+    original_validator = _validator(base, "original_policy", new_policy=False)
+    original = {case.id: original_validator(case.invoice) for case in CASES}
+    for row in report["candidates"]:
+        row["impact"] = change_impact(CASES, original, row["full"], TARGET_LOCALES)
+
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "experiment": "curated_source_mutation",
         "ai_runs": 0,
-        "provenance": manifest,
-        **calibrate(_validator(base, "correct"), mutants),
+        "provenance": {**manifest, "oracle_sha256": _oracle_sha256()},
+        **report,
     }

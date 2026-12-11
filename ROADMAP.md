@@ -10,15 +10,15 @@ Statuses: DONE, READY, IN_PROGRESS, BLOCKED, TODO. Only work on READY items or e
 | LG-004 | P0 | DONE | Source-level mutants and patch format | Six reviewed source diffs, hashed artifacts and reproducible report |
 | LG-005 | P0 | BLOCKED | External evaluator and isolated candidate workspace | LG-004 complete. Requires an approved execution boundary with network, secret, filesystem, time and memory controls |
 | LG-006 | P0 | BLOCKED | Independent holdout fixture design | LG-003 complete. Requires a separate author/reviewer and private storage inaccessible to trial agents |
-| LG-007 | P1 | READY | Change impact reporting | LG-004 complete. Compare observed and intended changes by locale |
+| LG-007 | P1 | DONE | Change impact reporting | Per-locale classifications, case-level changes and oracle digest in source report schema 2 |
 | LG-008 | P1 | TODO | Pre-register matched agent experiment | Depends LG-003/005/006; choose actual model/settings, prompts, repetitions and budget, review before runs |
 | LG-009 | P1 | BLOCKED | Execute real Codex trials | Requires LG-008, user authorization, actual access/approved spend; no simulated substitution |
 | LG-010 | P1 | TODO | Publish results with raw evidence and limitations | Depends LG-009; include all trials, denominators, failure types, sanitized logs |
-| LG-011 | P2 | TODO | Human-friendly diff/report renderer | Depends LG-007; only add UI if review usability improves |
+| LG-011 | P2 | READY | Human-friendly diff/report renderer | LG-007 complete. Show per-locale counts and before, expected and actual case outcomes in the terminal |
 | LG-012 | P1 | TODO | Reproduction and OSS release review | Independent clean clone run, license/name review, CI, no secrets; explicit approval to publish |
 
 ## Next session
-Start LG-007. Candidate execution and private holdout creation remain gated on their documented prerequisites.
+Start LG-011. Candidate execution and private holdout creation remain gated on their documented prerequisites.
 
 ## Release gates
 - v0.2: true source-level patch verification plus held-out tests and isolation review.
