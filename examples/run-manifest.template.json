@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "template_not_run",
+  "trial_id": null,
+  "task_id": null,
+  "base_commit": null,
+  "oracle_sha256": null,
+  "arm": null,
+  "model_and_version": null,
+  "prompt_path": null,
+  "environment": null,
+  "tool_permissions": [],
+  "time_limit_seconds": null,
+  "token_budget": null,
+  "started_at_utc": null,
+  "ended_at_utc": null,
+  "candidate_patch_sha256": null,
+  "exit_code": null,
+  "metrics": null,
+  "limitations": []
+}

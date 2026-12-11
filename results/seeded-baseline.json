@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "experiment": "curated_fault_injection",
+  "ai_runs": 0,
+  "summary": {
+    "smoke": {
+      "detected": 1,
+      "total_faults": 12,
+      "mutation_score": 0.08333333333333333,
+      "correct_candidate_passes": true
+    },
+    "full": {
+      "detected": 12,
+      "total_faults": 12,
+      "mutation_score": 1.0,
+      "correct_candidate_passes": true
+    }
+  },
+  "candidates": [
+    {
+      "candidate": "correct",
+      "seeded_fault": false,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 20,
+        "failures": []
+      }
+    },
+    {
+      "candidate": "threshold_exclusive",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 18,
+        "failures": [
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "threshold_too_low",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "hu-below",
+            "country": "HU",
+            "expected": [],
+            "actual": [
+              "missing_customer_id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "threshold_too_high",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 18,
+        "failures": [
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "missing_id_rule",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 2,
+        "failures": [
+          {
+            "case": "hu-smoke",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          }
+        ]
+      },
+      "full": {
+        "cases": 20,
+        "passed": 17,
+        "failures": [
+          {
+            "case": "hu-smoke",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          },
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "whitespace_id_accepted",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "id_always_required",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 16,
+        "failures": [
+          {
+            "case": "hu-below",
+            "country": "HU",
+            "expected": [],
+            "actual": [
+              "missing_customer_id"
+            ]
+          },
+          {
+            "case": "hu-currency",
+            "country": "HU",
+            "expected": [
+              "invalid_currency"
+            ],
+            "actual": [
+              "invalid_currency",
+              "missing_customer_id"
+            ]
+          },
+          {
+            "case": "zero",
+            "country": "HU",
+            "expected": [
+              "invalid_amount"
+            ],
+            "actual": [
+              "invalid_amount",
+              "missing_customer_id"
+            ]
+          },
+          {
+            "case": "blank",
+            "country": "HU",
+            "expected": [
+              "missing_reference"
+            ],
+            "actual": [
+              "missing_reference",
+              "missing_customer_id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "cross_country_id",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 18,
+        "failures": [
+          {
+            "case": "de-high",
+            "country": "DE",
+            "expected": [],
+            "actual": [
+              "missing_customer_id"
+            ]
+          },
+          {
+            "case": "cz-high",
+            "country": "CZ",
+            "expected": [],
+            "actual": [
+              "missing_customer_id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "german_currency_leak",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "de-currency",
+            "country": "DE",
+            "expected": [
+              "invalid_currency"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "czech_prefix_removed",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "cz-short",
+            "country": "CZ",
+            "expected": [
+              "short_reference"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "negative_amount_accepted",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "negative",
+            "country": "DE",
+            "expected": [
+              "invalid_amount"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reference_check_removed",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "blank",
+            "country": "HU",
+            "expected": [
+              "missing_reference"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "unsupported_accepted",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "unsupported",
+            "country": "XX",
+            "expected": [
+              "unsupported_country"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    }
+  ]
+}

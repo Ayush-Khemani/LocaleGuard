@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+build/
+dist/
+.env
+.env.*
+!.env.example
+private/
+results/private/
+.agent-runs/
+.holdout/
+.DS_Store

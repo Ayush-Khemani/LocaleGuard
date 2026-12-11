@@ -1,0 +1,13 @@
+# Architecture decision record
+
+## ADR-001 — synthetic domain and explicit oracle (accepted)
+Avoid real legal/tax assertions, proprietary systems, and candidate-generated ground truth. Use fictional HU/DE/CZ business rules and explicitly authored fixture outcomes. Tradeoff: synthetic realism is limited.
+
+## ADR-002 — offline standard-library baseline (accepted)
+No paid model or external dependencies in v0.1; easier reproduction and security review. Tradeoff: no real-agent experiments until later.
+
+## ADR-003 — output-level fault calibration before source patches (accepted)
+Start with trusted curated faulty functions. Label results honestly. Move to source-level changes and isolated workspaces before measuring agent output.
+
+## ADR-004 — repository-based state (accepted)
+Track durable specs, queue and progress in Git rather than relying on chat memory. Public release and remote synchronization require owner authorization. Proposed license MIT, final ownership review pending.

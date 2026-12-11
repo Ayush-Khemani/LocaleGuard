@@ -1,0 +1,7 @@
+# Changelog
+
+## 0.1.0 — 2026-12-11 (unreleased)
+- Initial synthetic financial validator, independent acceptance cases and curated output-level fault injection.
+- Offline benchmark and CLI, deterministic JSON report, automated tests.
+- Codex-first repository guidance, project plan, roadmap, research/evaluation documentation and release gates.
+- No actual model experiments or production integrations.

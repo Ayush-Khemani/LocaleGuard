@@ -1,0 +1,3 @@
+# Security policy
+
+LocaleGuard v0.1 only executes trusted built-in candidate functions. It is not a sandbox and should not be used to execute arbitrary agent-written patches, remote code or untrusted modules. Do not process real invoices, SAP credentials or proprietary source. Never pass secrets to agents or commit .env files, private logs, tokens or local holdout data. Review dependencies and patches; real agent experiments must use isolated disposable environments with no secrets/network and bounded resources. Report security issues privately to the repository maintainer through an available private channel; do not include exploit payloads or credentials in public issues. No public repository or disclosure endpoint has yet been configured.
