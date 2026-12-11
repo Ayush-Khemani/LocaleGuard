@@ -9,6 +9,25 @@ from .mutations import MUTANTS, candidate
 from .reporting import render_source_details
 from .rules import validate
 from .source_calibration import CalibrationError, source_benchmark
+from . import xrechnung
+from .kosit import ValidationError
+
+
+def _xrechnung_command(args: argparse.Namespace) -> int:
+    try:
+        if args.command == "xrechnung-setup":
+            xrechnung.install(args.toolchain, args.with_fixtures)
+            print(f"Verified KoSIT releases in {args.toolchain}")
+            return 0
+        if args.command == "xrechnung-demo":
+            status = xrechnung.demo(args.toolchain, args.out)
+        else:
+            status = xrechnung.compare(args.before, args.after, args.toolchain, args.out, args.timeout)
+    except (OSError, ValidationError) as exc:
+        print(f"XRechnung evaluation failed: {exc}", file=sys.stderr)
+        return 2
+    print(f"XRechnung reports in {args.out}")
+    return status
 
 
 def _holdout_command(args: argparse.Namespace) -> int:
@@ -42,7 +61,20 @@ def main(argv=None):
     for parser in (request, score):
         parser.add_argument("--holdout", type=Path, required=True)
         parser.add_argument("--sha256", required=True, help="frozen SHA-256 of the holdout artifact")
+    setup = sub.add_parser("xrechnung-setup", help="download and verify the pinned KoSIT releases")
+    setup.add_argument("--with-fixtures", action="store_true", help="also install the public demo test suite")
+    demo = sub.add_parser("xrechnung-demo", help="run the public KoSIT before/after example")
+    xr = sub.add_parser("xrechnung-compare", help="compare two batches of XRechnung invoices")
+    xr.add_argument("--before", type=Path, required=True, help="original XML directory")
+    xr.add_argument("--after", type=Path, required=True, help="candidate XML directory")
+    xr.add_argument("--timeout", type=int, default=120, help="timeout in seconds per batch")
+    for parser in (setup, demo, xr):
+        parser.add_argument("--toolchain", type=Path, required=True, help="directory with the pinned KoSIT files")
+    for parser in (demo, xr):
+        parser.add_argument("--out", type=Path, required=True, help="new directory for raw and normalized reports")
     args = p.parse_args(argv)
+    if args.command in {"xrechnung-setup", "xrechnung-demo", "xrechnung-compare"}:
+        return _xrechnung_command(args)
     if args.command in {"holdout-request", "score-holdout"}:
         return _holdout_command(args)
     if args.command in {"benchmark", "source-benchmark"}:

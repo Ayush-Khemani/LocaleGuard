@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Compare before/after XRechnung CII and UBL invoice batches using the pinned KoSIT validator and export raw, JSON and text reports.
+- Reproduce a buyer-reference regression using KoSIT public test fixtures.
+
 - Validate the typed invoice boundary consistently and report malformed candidate returns as serializable verification failures.
 - Reproduce six curated source mutations from digest-checked unified diffs with `source-benchmark`.
 - Report observed changes by locale against the original policy and ticket expectations.

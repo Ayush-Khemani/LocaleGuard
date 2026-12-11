@@ -1,0 +1,11 @@
+--- a/buggy_generator.py
++++ b/buggy_generator.py
+@@ -17,7 +17,7 @@
+     reference = agreement.find(RAM + "BuyerReference")
+     if reference is None:
+         raise ValueError("The template has no buyer reference element")
+-    if purchase_order:
++    if buyer_reference:
+         reference.text = buyer_reference
+     else:
+         agreement.remove(reference)

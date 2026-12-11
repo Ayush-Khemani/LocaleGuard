@@ -20,3 +20,18 @@ jobs:
       - run: diff -u results/seeded-baseline.json /tmp/seeded-baseline.json
       - run: python -m localeguard source-benchmark --out /tmp/source-calibration.json
       - run: diff -u results/source-calibration.json /tmp/source-calibration.json
+  xrechnung:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m localeguard xrechnung-setup --toolchain "${{ runner.temp }}/kosit" --with-fixtures
+      - run: python -m unittest discover -s tests -p test_xrechnung.py -v
+        env:
+          LOCALEGUARD_KOSIT_DIR: ${{ runner.temp }}/kosit

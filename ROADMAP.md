@@ -2,6 +2,17 @@
 
 Statuses: DONE, READY, IN_PROGRESS, BLOCKED, TODO. Only work on READY items or explicitly authorized tasks. Reassess dependencies at every handoff. A completed task must have evidence in PROGRESS.md.
 
+## XRechnung product
+
+| ID | Priority | Status | Task | Acceptance |
+|---|---|---|---|---|
+| XR-001 | P0 | DONE | Deterministic before/after checker | Verified KoSIT pins, CII and UBL acceptance, stable matching, reports and exit codes |
+| XR-002 | P0 | DONE | Reproducible public-fixture demo | Real KoSIT regression, improvement, persistent failure, unchanged pass and unmatched input with fixture provenance |
+| XR-003 | P1 | DONE | Controlled invoice-generator debugging task | Replayed a reviewed source fix and verified the buyer-reference mapping and control invoice |
+| XR-004 | P1 | BLOCKED | Matched AI-assisted debugging trials | Depends on XR-003 and LG-005/006. Requires approved trial budget and a preregistered protocol |
+
+## Original calibration and research infrastructure
+
 | ID | Priority | Status | Task | Acceptance / dependency |
 |---|---|---|---|---|
 | LG-001 | P0 | DONE | Offline baseline validator, oracle, CLI, seeded faults | Six automated tests and report |
@@ -18,9 +29,10 @@ Statuses: DONE, READY, IN_PROGRESS, BLOCKED, TODO. Only work on READY items or e
 | LG-012 | P1 | BLOCKED | Reproduction and OSS release review | Local clean-clone and wheel preflight passed. Independent reproduction, hosted CI, owner license/name review and explicit release approval remain |
 
 ## Next session
-Verify trusted canaries on an approved runtime for LG-005, or assign a
-reviewer and private storage for LG-006. Freeze the reviewed artifacts before
-finalizing the pilot registration.
+Adapt the draft study to XRechnung only after an operator verifies an
+approved runtime (LG-005) and a separate reviewer freezes private generator
+tasks and holdouts (LG-006). The checked-in generator bug and fix are public
+examples. They cannot serve as hidden trial targets.
 
 ## Release gates
 - v0.2: true source-level patch verification plus held-out tests and isolation review.

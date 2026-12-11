@@ -1,5 +1,10 @@
 # LocaleGuard — project specification
 
+## Product direction
+Compare matched before and after batches of German XRechnung invoice XML from a mapping or generator change. Use a single pinned KoSIT release for both sides. Report transitions, unmatched inputs, validation findings and provenance. The first demonstration uses KoSIT public fixtures and deliberate XML edits. Actual SAP test-tenant exports are a possible later verification step with authorized access.
+
+The standards-based checker is the primary product. The fictional validator below is the original calibration. After the deterministic checker works, one controlled generator defect can test whether structured validator feedback helps an agent propose a fix. That requires an independent acceptance evaluator and an approved candidate execution environment.
+
 ## Problem and hypothesis
 Shared financial validation code can accidentally alter country-specific behavior. Hypothesis: an AI-assisted workflow with independently specified acceptance tests and explicit locale isolation can detect more invalid candidate changes than a conventional agent workflow under comparable constraints. This is an investigation, not a demonstrated improvement yet.
 
@@ -20,7 +25,7 @@ An engineer selects a versioned synthetic ticket, creates a candidate patch, and
 - The external evaluation protocol prepares holdout inputs and scores recorded worker responses. Candidate execution and private trial fixtures remain pending.
 
 ## Non-goals
-Real tax compliance, SAP integration, ABAP replacement, automated legal advice, production financial processing, proving SAP has a defect, autonomous deployment, or a generic chatbot. A web dashboard is optional and deferred until measurement works.
+Legal certification, SAP tenant integration in the MVP, ABAP replacement, production invoice processing, autonomous deployment and a generic chatbot are outside this scope.
 
 ## Requirements and acceptance
 | ID | Requirement | Acceptance evidence |

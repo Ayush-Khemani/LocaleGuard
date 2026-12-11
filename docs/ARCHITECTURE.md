@@ -1,5 +1,11 @@
 # Architecture
 
+The XRechnung path uses `kosit.py` for artifact verification and structured
+report parsing and `xrechnung.py` for local batch staging, matching, JVM
+lifecycle and report rendering. Both sides use one verified KoSIT runtime.
+The verdict follows each report's acceptance decision. The old synthetic
+calibration uses the separate modules described below.
+
 The CLI runs a pure validator against independent fixture expectations and writes a JSON report. The output-level calibration wraps the reference validator to emulate specific faults. The source calibration changes the validator itself using a fixed catalog of unified diffs.
 
 ## Boundaries

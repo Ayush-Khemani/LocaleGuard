@@ -20,3 +20,11 @@ the recorded response before scoring. The protocol is separate from the
 runtime so its tests require only trusted public fixtures. The runtime
 must independently enforce isolation and bound resources during output
 capture. [External evaluation](EXTERNAL_EVALUATION.md)
+
+## ADR-006 — XRechnung regression checking as the primary product (accepted)
+
+Use the maintained KoSIT validator and configuration as the authority for
+invoice acceptance. LocaleGuard compares findings across releases and keeps
+raw evidence. A public XRechnung demonstration precedes any AI experiment.
+Preserve the original synthetic calibration and do not pool its results with
+the new workflow. [Direction handoff](CODEX_HANDOFF_2026-12-11.md)

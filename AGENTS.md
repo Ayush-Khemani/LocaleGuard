@@ -1,7 +1,7 @@
 # LocaleGuard — repository instructions for Codex and other coding agents
 
 ## Mission
-Build a credible, reproducible toolkit for verifying changes to localized financial software, then measure actual AI-agent reliability against independent acceptance criteria. This is a standalone open-source project, not a SAP product or reproduction of proprietary systems. Never imply access to SAP internal defects, code, infrastructure or performance metrics.
+Build a reproducible regression checker for XRechnung invoice XML and use it to study AI-assisted debugging later. Preserve the fictional LocaleGuard calibration as a separate experiment. This project is independent of SAP. Never imply access to SAP internal defects, code, infrastructure or performance metrics.
 
 ## Start every session
 1. Read this file, `PROJECT.md`, `PROGRESS.md`, `ROADMAP.md`, and the relevant design/evaluation documents under `docs/`.
@@ -18,7 +18,7 @@ Build a credible, reproducible toolkit for verifying changes to localized financ
 
 ## Engineering conventions
 - Python 3.11+, standard library first, deterministic core, typed public boundaries, small functions, Decimal for amounts, explicit locale dispatch and explicit stable error codes.
-- No real legal/tax logic; use fictional fixtures, clear versioned requirements and non-sensitive data. Preserve cross-country behavior unless a ticket explicitly authorizes change.
+- Delegate standards validation to the pinned upstream KoSIT distribution. Use public test data for the XRechnung demonstration and fictional fixtures for the original calibration. Preserve cross-country behavior unless a ticket explicitly authorizes change.
 - Keep implementation (`localeguard/rules.py`), acceptance oracle (`localeguard/oracle.py`), mutations and reporting separate. Avoid coupling expected results to candidate outputs. Do not modify the oracle merely to make a candidate pass.
 - Use readable names, explain non-obvious invariants, validate inputs and report failures. No placeholder features represented as functional.
 - Test positive, negative, boundary, malformed, unsupported country and locale-isolation cases. Keep CLI exit codes stable: 0 pass, 1 verification failure, argparse 2 for invalid usage.

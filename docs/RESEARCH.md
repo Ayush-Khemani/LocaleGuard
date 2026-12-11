@@ -10,3 +10,8 @@ Accessed 2026-12-11. These public references motivate an independent experiment;
 
 ## Research backlog
 Investigate SAP's public AI development guidance, public GitHub repositories and existing localization testing tools. Record dates, URLs, what is directly established and unresolved questions. Distinguish general testing techniques from evidence of a particular organization needing this product. Do not copy proprietary documentation, request internal access, or imply official affiliation.
+
+## XRechnung sources
+
+- SAP documents sending German XRechnung as UN/CEFACT CII XML through SAP Document and Reporting Compliance. This grounds the document workflow. [SAP Help](https://help.sap.com/docs/SAP_S4HANA_CLOUD/e2d057b7b4df44ba941a040d4dda2956/deb1fb7a60a9429dbc875721eed4c079.html)
+- KoSIT's 2026-08-31 configuration identifies the supported XRechnung 3.0 profile and KoSIT Validator 1.6.3. The public test-suite release provides standard fixtures in CII and UBL. [Configuration](https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/tag/v2026-08-31) · [Test suite](https://github.com/itplr-kosit/xrechnung-testsuite/releases/tag/v2026-08-31)

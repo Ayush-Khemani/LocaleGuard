@@ -6,7 +6,23 @@
 
 LocaleGuard is a reproducible engineering sandbox for testing whether changes to country-specific financial logic preserve behavior in other locales. It is designed to investigate the reliability of AI-assisted software development, using independent acceptance fixtures rather than trusting an agent's own tests.
 
-**Current status:** working offline reference implementation and seeded-fault benchmark. Real Codex/Claude agent experiments are planned, not yet performed. No SAP code, credentials, or real financial rules are included. This project is independent and is not affiliated with or endorsed by SAP.
+**Current status:** working XRechnung batch comparison with a pinned KoSIT
+validator, plus the original fictional calibration. The project is
+independent of SAP. No AI-agent experiments have run.
+
+## Compare real XRechnung validation outcomes
+
+With Python 3.11+ and Java 11+, run the public-fixture demo.
+
+```bash
+python -m localeguard xrechnung-setup --toolchain private/kosit --with-fixtures
+python -m localeguard xrechnung-demo --toolchain private/kosit --out private/demo-report
+```
+
+The demo returns exit 1 for an intentional regression. It writes a text
+summary, normalized JSON, and the original KoSIT reports. One invoice
+loses its buyer reference and fails `BR-DE-15`. Another is repaired and a
+UBL invoice remains accepted. [Setup, batch comparison and exit codes](docs/XRECHNUNG.md)
 
 ## Why this matters
 
@@ -14,7 +30,7 @@ Enterprise applications often share common business logic across country-specifi
 
 Public SAP documentation describes country-specific financial functions and shared standard functionality; it provides domain motivation, **not evidence of an internal SAP defect**. See [research and evidence](docs/RESEARCH.md).
 
-## Quick start
+## Original synthetic calibration
 
 Requires Python 3.11+; no API key, paid service, database, or runtime dependency needed. From the repository root:
 
