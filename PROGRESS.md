@@ -1,6 +1,6 @@
 # Progress and agent handoff
 
-Last verified: 2026-12-11. Current stage: v0.1 prototype. Repository: https://github.com/Ayush-Khemani/LocaleGuard. No public release.
+Last verified: 2026-12-11. Current stage: offline source calibration on local branch `localeguard-source-calibration`, based on `cb9b315`. Repository: https://github.com/Ayush-Khemani/LocaleGuard. No remote changes or public release.
 
 ## Verified baseline
 - Command: `python -m unittest discover -s tests -v` — 6 tests passed.
@@ -37,9 +37,20 @@ Implemented synthetic invoice validator, explicit acceptance fixture suite, cura
 - Added `source-benchmark --details` in `localeguard/cli.py` and `localeguard/reporting.py`. The terminal view shows patch paths, locale counts and before, expected and actual case outcomes, omitting duplicate intended case details from mutant rows. A browser UI was unnecessary for this report.
 - `python -m unittest discover -s tests -v` passed 18/18 on Python 3.12.14. Viewed the terminal output and verified the DE leak appeared with all three outputs. Comparing JSON with and without `--details` returned exit 0. Both benchmark denominators and artifact contents were preserved. `git diff --check` exited 0.
 
+## 2026-12-11 — LG-012 local preflight complete, release review BLOCKED
+
+- Cloned the local branch with `git clone --no-local --branch localeguard-source-calibration` and verified code commit `3f43127`. In the clean clone, Python 3.11.18, 3.12.14 and 3.13.5 each passed `python -m unittest discover -s tests -q` (18/18). Both benchmark commands exited 0 on all three versions. Each regenerated report matched its tracked artifact using `cmp` (exit 0).
+- Built the wheel using `python -m pip wheel --no-build-isolation --no-deps --no-index`. Installed it into a scratch directory with `pip install --no-deps --no-index --target` and invoked the installed console script from outside the checkout. Both reports matched the tracked files (exit 0). The offline wheel build used setuptools 84.2.1 and wheel 0.48.0.
+- Reviewed the branch diff and checked for tracked private-artifact paths and common key/token patterns. The targeted checks returned no matches. Hosted CI and an independent reviewer reproduction remain pending. The owner still needs to confirm license and name and explicitly authorize publication.
+
 ## Next task
 
-LG-012 has a local reproduction preflight ready. Run a clean clone and package check, then record any remaining independent reproduction and owner approval conditions. LG-005 requires an explicitly approved candidate execution boundary. LG-006 requires an independent fixture author/reviewer and private storage outside candidate workspaces.
+The queue has no READY item. Resume with LG-005 once an operator approves an
+isolated execution boundary, or LG-006 once a separate fixture author/reviewer
+and inaccessible private holdout storage are available. Both are prerequisites
+for LG-008. Day-to-day work resumes from the local branch or from the handoff
+bundle imported over `cb9b315`. No real agent runs or arbitrary candidate
+execution took place.
 
 ## Blockers / decisions
 - Real Codex trials require approved execution environment, budget and frozen experiment protocol. This runtime did not invoke Codex.

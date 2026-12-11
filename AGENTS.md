@@ -6,7 +6,7 @@ Build a credible, reproducible toolkit for verifying changes to localized financ
 ## Start every session
 1. Read this file, `PROJECT.md`, `PROGRESS.md`, `ROADMAP.md`, and the relevant design/evaluation documents under `docs/`.
 2. Inspect `git status --short`, recent commits if available, and existing tests. Preserve unrelated work; never reset or overwrite contributor changes.
-3. Run `python -m unittest discover -s tests -v` and `python -m localeguard benchmark --out results/seeded-baseline.json`. Record actual failures instead of hiding them.
+3. Run `python -m unittest discover -s tests -v`, `python -m localeguard benchmark --out results/seeded-baseline.json`, and `python -m localeguard source-benchmark --out results/source-calibration.json`. Compare the regenerated reports with the tracked files and record actual failures.
 4. Choose the highest-priority unblocked READY item in ROADMAP.md. Record task ID, scope, dependencies and acceptance tests in PROGRESS.md. If current instructions specify another task, follow them and reconcile the roadmap.
 
 ## Execution loop

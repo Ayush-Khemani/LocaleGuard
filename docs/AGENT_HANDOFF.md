@@ -11,6 +11,11 @@ Open the private repository https://github.com/Ayush-Khemani/LocaleGuard in Code
 ### Synchronize across devices
 The private GitHub repository is the source of truth. Connect GitHub to Codex/ChatGPT where supported and authorized. Use `git pull --ff-only` before starting a new session when no local divergence exists; inspect local changes first. Push reviewed commits only when authorized. Never put tokens in URLs or tracked configuration.
 
+A local handoff can use an incremental Git bundle when remote synchronization
+is pending. In a clone containing the bundle's prerequisite commit, run
+`git bundle verify <bundle>`, then `git fetch <bundle> <branch>:refs/heads/<branch>`.
+Switch to that branch and read `PROGRESS.md` before starting work.
+
 ### Parallel work
 Use separate worktrees/branches and distinct task IDs. A coordinator updates shared status when changes are reviewed. Keep raw experiments private, and freeze evaluator artifacts outside candidate worktrees. Merge intentionally; no agent may silently overwrite another's changes.
 

@@ -15,10 +15,10 @@ Statuses: DONE, READY, IN_PROGRESS, BLOCKED, TODO. Only work on READY items or e
 | LG-009 | P1 | BLOCKED | Execute real Codex trials | Requires LG-008, user authorization, actual access/approved spend; no simulated substitution |
 | LG-010 | P1 | TODO | Publish results with raw evidence and limitations | Depends LG-009; include all trials, denominators, failure types, sanitized logs |
 | LG-011 | P2 | DONE | Human-friendly diff/report renderer | `source-benchmark --details` renders locale counts and before, expected and actual case outcomes |
-| LG-012 | P1 | READY | Reproduction and OSS release review | Run local preflight. Release requires independent clean clone reproduction, license/name review, CI and explicit approval |
+| LG-012 | P1 | BLOCKED | Reproduction and OSS release review | Local clean-clone and wheel preflight passed. Independent reproduction, hosted CI, owner license/name review and explicit release approval remain |
 
 ## Next session
-Run the LG-012 local reproduction preflight. Candidate execution and private holdout creation remain gated on their documented prerequisites.
+No READY items remain. Reassess LG-005 after execution-boundary approval, or LG-006 after arranging independent fixture authorship and private storage.
 
 ## Release gates
 - v0.2: true source-level patch verification plus held-out tests and isolation review.
