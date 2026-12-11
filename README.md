@@ -27,6 +27,8 @@ python -m localeguard check --candidate cross_country_id
 
 The last command intentionally exits 1 and identifies failing cases. On systems where `python` is unavailable, use `python3` (Windows: `py -3`). Optional editable install: `python -m pip install -e .`.
 
+Python callers pass an `Invoice` with a `Decimal` amount and string fields. Malformed records raise `TypeError`. Well-typed records return an ordered tuple of error codes.
+
 ### What you can reproduce today
 
 | Test suite | Seeded faults detected | Correct candidate accepted |

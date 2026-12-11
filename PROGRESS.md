@@ -1,6 +1,6 @@
 # Progress and agent handoff
 
-Last verified: 2026-12-11. Current stage: v0.1 prototype. Private GitHub repository: https://github.com/Ayush-Khemani/LocaleGuard. Baseline tests re-run successfully (6/6) before initial import on 2026-12-11. No public release.
+Last verified: 2026-12-11. Current stage: v0.1 prototype. Repository: https://github.com/Ayush-Khemani/LocaleGuard. No public release.
 
 ## Verified baseline
 - Command: `python -m unittest discover -s tests -v` — 6 tests passed.
@@ -11,8 +11,15 @@ Last verified: 2026-12-11. Current stage: v0.1 prototype. Private GitHub reposit
 ## 2026-12-11 — LG-001
 Implemented synthetic invoice validator, explicit acceptance fixture suite, curated fault injection, JSON reporting, CLI, unit tests and initial project documentation. The full suite detects all deliberately selected faults. This establishes calibration only; it is not evidence that Codex is less reliable without LocaleGuard.
 
+## 2026-12-11 — LG-002 DONE
+
+- Reviewed `rules.py`, `evaluate.py`, the oracle and CLI. Malformed input previously produced inconsistent exceptions or silently bypassed checks. A tuple containing a non-JSON object could prevent the CLI from emitting its report. Added explicit typed validation and a stable malformed-return error. The 20 manually specified calibration cases and smoke membership are unchanged.
+- Added regression tests in `tests/test_localeguard.py` for signed zero, nonfinite amounts, whitespace, error order, malformed inputs and outputs, exception handling, policy isolation and CLI exit codes.
+- Python 3.12.14 at `cb9b315`: baseline suite passed 6/6 before edits. After edits, `python -m unittest discover -s tests -v` passed 12/12. `python -m localeguard benchmark --out results/seeded-baseline.json` exited 0 with smoke 1/12 and full 12/12. `git diff --exit-code -- results/seeded-baseline.json` and `git diff --check` exited 0. No new oracle data entered the calibration.
+
 ## Next task
-LG-002: independent review of fixture and implementation edge cases (including nonfinite amounts, whitespace, invalid typed input and error ordering). Add targeted tests, confirm reproducibility and update all three continuity files. LG-003 can proceed in a separate worktree.
+
+LG-003 is READY. Write four to six independently scoped, versioned synthetic tickets against the reviewed baseline, with explicit targeted and unaffected locales and reproducible acceptance examples.
 
 ## Blockers / decisions
 - Real Codex trials require approved execution environment, budget and frozen experiment protocol. This runtime did not invoke Codex.

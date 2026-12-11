@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Validate the typed invoice boundary consistently and report malformed candidate returns as serializable verification failures.
+
 ## 0.1.0 — 2026-12-11 (unreleased)
 - Initial synthetic financial validator, independent acceptance cases and curated output-level fault injection.
 - Offline benchmark and CLI, deterministic JSON report, automated tests.

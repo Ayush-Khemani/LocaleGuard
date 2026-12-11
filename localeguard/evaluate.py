@@ -1,19 +1,24 @@
 """Deterministic fixture evaluation and report generation."""
-from .oracle import CASES
+from collections.abc import Callable, Sequence
+
+from .oracle import CASES, Case
 from .mutations import MUTANTS, candidate
+from .rules import Invoice
 
 
-def check(fn, cases=CASES):
+def check(fn: Callable[[Invoice], tuple[str, ...]], cases: Sequence[Case] = CASES) -> dict:
     failures = []
     for case in cases:
+        details = {"case": case.id, "country": case.invoice.country, "expected": list(case.expected)}
         try:
             actual = fn(case.invoice)
-            if actual != case.expected:
-                failures.append({"case": case.id, "country": case.invoice.country,
-                                 "expected": list(case.expected), "actual": list(actual)})
         except Exception as exc:
-            failures.append({"case": case.id, "country": case.invoice.country,
-                             "expected": list(case.expected), "error": type(exc).__name__})
+            failures.append({**details, "error": type(exc).__name__})
+            continue
+        if type(actual) is not tuple or any(type(code) is not str for code in actual):
+            failures.append({**details, "error": "invalid_candidate_result"})
+        elif actual != case.expected:
+            failures.append({**details, "actual": list(actual)})
     return {"cases": len(cases), "passed": len(cases)-len(failures), "failures": failures}
 
 
