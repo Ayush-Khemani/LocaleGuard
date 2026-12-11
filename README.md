@@ -12,6 +12,10 @@ independent of SAP. No AI-agent experiments have run.
 
 ## Compare real XRechnung validation outcomes
 
+The hosted report explorer includes the public regression and generator
+repair examples. It can also open a locally generated JSON report in
+your browser. [Open LocaleGuard on Vercel](https://localeguard.vercel.app)
+
 With Python 3.11+ and Java 11+, run the public-fixture demo.
 
 ```bash
