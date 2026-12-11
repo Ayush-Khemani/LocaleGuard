@@ -3,56 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Review before-and-after XRechnung e-invoice validation results produced by KoSIT.">
-  <title>LocaleGuard · XRechnung Review</title>
+  <meta name="description" content="Compare XRechnung invoice validation before and after a release.">
+  <meta name="color-scheme" content="light">
+  <title>LocaleGuard · Invoice release review</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.mjs"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="shell nav">
-      <a class="brand" href="/">Locale<span>Guard</span></a>
-      <a href="#workflow">Run locally</a>
-    </div>
-    <div class="shell hero">
-      <p class="eyebrow">German e-invoice release review</p>
-      <h1>See which invoices broke after a change.</h1>
-      <p>Inspect before-and-after XRechnung decisions, failed rule IDs and XML locations from the KoSIT validator.</p>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="/" aria-label="LocaleGuard home">
+        <svg class="logo" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M11 8.5h8l3 3v12H10v-14a1 1 0 0 1 1-1Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><path d="m13 17 2 2 4-4" stroke="#9BE2CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        LocaleGuard
+      </a>
+      <button class="primary" type="button" id="open-report">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V6a1 1 0 0 1 1-1h5l2 3h7a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Open report
+      </button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
     </div>
   </header>
   <main class="shell">
-    <section class="review" aria-labelledby="review-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">Report explorer</p><h2 id="review-title">Compare outcomes</h2></div>
-        <label class="file-button">Open local report<input type="file" id="file" accept=".json,application/json"></label>
+    <div class="workspace-heading">
+      <div>
+        <p class="eyebrow">XRechnung</p>
+        <h1>Invoice release review</h1>
       </div>
-      <div class="tabs" aria-label="Public examples">
-        <button type="button" class="selected" data-example="batch" aria-pressed="true">Batch regression</button>
-        <button type="button" data-example="generator" aria-pressed="false">Generator repair</button>
+      <a class="setup-link" href="#workflow">How to run a comparison <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="source-bar">
+      <div class="examples" role="group" aria-label="Example reports">
+        <button type="button" data-example="batch" aria-pressed="false">Regression example</button>
+        <button type="button" data-example="generator" aria-pressed="false">Repair example</button>
       </div>
-      <p id="status" role="status">Loading the public batch report…</p>
-      <div id="metrics" class="metrics"></div>
-      <div class="report-grid">
-        <div class="case-panel">
-          <h3>Invoice cases</h3>
-          <div id="cases"></div>
+      <p class="source" id="source"></p>
+    </div>
+    <p id="status" role="status">Loading the example report…</p>
+    <noscript><p>Turn on JavaScript to view local comparison reports.</p></noscript>
+    <section id="workspace" aria-label="Release report" hidden>
+      <div class="verdict" id="verdict" aria-live="polite">
+        <div class="verdict-icon" id="verdict-icon" aria-hidden="true"></div>
+        <div class="verdict-copy">
+          <h2 id="verdict-title"></h2>
+          <p id="verdict-summary"></p>
         </div>
+        <dl class="verdict-metrics" id="metrics"></dl>
+      </div>
+      <div class="workbench">
+        <section class="queue" aria-labelledby="queue-title">
+          <div class="queue-heading">
+            <h2 id="queue-title">Invoices</h2>
+            <span class="queue-count" id="queue-count"></span>
+          </div>
+          <div id="filters" class="filters" role="group" aria-label="Filter invoices">
+            <button type="button" data-filter="all" aria-pressed="true">All invoices</button>
+            <button type="button" data-filter="issues" aria-pressed="false">Needs review</button>
+          </div>
+          <div id="cases"></div>
+          <p class="empty" id="empty" hidden>No invoices need review in this report.</p>
+        </section>
         <article class="detail" aria-labelledby="case-title">
-          <div class="detail-heading"><h3 id="case-title">Case details</h3><span id="transition"></span></div>
+          <div class="detail-heading">
+            <div class="detail-id">
+              <p class="eyebrow">Selected invoice</p>
+              <h2 id="case-title" tabindex="-1">Invoice details</h2>
+            </div>
+            <span id="transition" class="badge"></span>
+          </div>
           <div id="sides" class="sides"></div>
+          <div id="evidence"></div>
         </article>
       </div>
-      <p id="engine" class="engine"></p>
     </section>
-    <section id="workflow" class="workflow">
-      <h2>Check your own batch</h2>
-      <p>Run KoSIT locally using Python 3.11+ and Java 11+. Use the same XML filename for each before-and-after case. Then open the generated <code>report.json</code> above. The browser reads that file on your device.</p>
+    <details class="workflow" id="workflow">
+      <summary>Run a comparison on your own invoices</summary>
+      <p>This viewer opens the <code>report.json</code> from LocaleGuard. It does not upload your report or validate XML in the browser. Run KoSIT locally with Python 3.11+ and Java 11+, using the same filename for each before-and-after invoice.</p>
       <pre><code>python -m localeguard xrechnung-setup --toolchain private/kosit
 python -m localeguard xrechnung-compare --toolchain private/kosit \
   --before before --after after --out private/review</code></pre>
-      <a href="https://github.com/Ayush-Khemani/LocaleGuard/blob/main/docs/XRECHNUNG.md">Read the setup guide on GitHub</a>
-    </section>
+      <a href="https://github.com/Ayush-Khemani/LocaleGuard/blob/main/docs/XRECHNUNG.md">CLI documentation</a>
+    </details>
   </main>
-  <footer class="shell">Independent project. The hosted examples use public KoSIT test invoices fetched and validated during the build.</footer>
+  <footer class="shell footer">
+    <span id="engine"></span>
+    <span>Independent project · Examples use public test invoices</span>
+  </footer>
 </body>
 </html>

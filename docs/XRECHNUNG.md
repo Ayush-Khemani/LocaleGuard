@@ -99,8 +99,10 @@ and no model was involved in this result.
 ## Hosted report review
 
 The Vercel site runs both public examples during its build and publishes
-their normalized reports. Visitors can switch between those examples
-and open a report from their own local run. Opening a local report does
+their normalized reports. Start with the verdict, use **Needs review** to
+filter to cases requiring attention, and select an invoice to see before/after
+decisions and validator evidence. Switch examples or use **Open report** to
+open a JSON report from a local run. Opening a local report does
 not upload it. The CLI handles XML validation and raw report retention.
 
 Run `python3 -m web.build` to build the same application locally.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Lead the browser report viewer with the batch verdict, a needs-review filter and expandable KoSIT evidence.
+
 - Compare before/after XRechnung CII and UBL invoice batches using the pinned KoSIT validator and export raw, JSON and text reports.
 - Reproduce a buyer-reference regression using KoSIT public test fixtures.
 
