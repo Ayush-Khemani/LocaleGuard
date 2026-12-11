@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Validate the typed invoice boundary consistently and report malformed candidate returns as serializable verification failures.
+- Reproduce six curated source mutations from digest-checked unified diffs with `source-benchmark`.
 
 ## 0.1.0 — 2026-12-11 (unreleased)
 - Initial synthetic financial validator, independent acceptance cases and curated output-level fault injection.

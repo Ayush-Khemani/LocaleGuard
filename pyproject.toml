@@ -16,3 +16,6 @@ localeguard = "localeguard.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["localeguard*"]
+
+[tool.setuptools.package-data]
+localeguard = ["source_fixtures/*"]

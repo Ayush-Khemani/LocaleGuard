@@ -2,9 +2,11 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 from .evaluate import benchmark, check
 from .mutations import MUTANTS, candidate
 from .rules import validate
+from .source_calibration import CalibrationError, source_benchmark
 
 
 def main(argv=None):
@@ -12,17 +14,30 @@ def main(argv=None):
     sub = p.add_subparsers(dest="command", required=True)
     b = sub.add_parser("benchmark", help="compare smoke and full fixture suites on seeded faults")
     b.add_argument("--out", type=Path)
+    source = sub.add_parser("source-benchmark", help="compare fixture suites on bundled source mutations")
+    source.add_argument("--out", type=Path)
     c = sub.add_parser("check", help="verify the reference or a curated candidate")
     c.add_argument("--candidate", choices=("correct", *MUTANTS), default="correct")
     args = p.parse_args(argv)
-    if args.command == "benchmark":
-        report = benchmark()
+    if args.command in {"benchmark", "source-benchmark"}:
+        source_mode = args.command == "source-benchmark"
+        try:
+            report = source_benchmark() if source_mode else benchmark()
+        except (CalibrationError, OSError) as exc:
+            print(f"Source calibration failed: {exc}", file=sys.stderr)
+            return 1
         for mode, s in report["summary"].items():
             print(f"{mode:5} {s['detected']}/{s['total_faults']} seeded faults detected ({s['mutation_score']:.1%})")
-        print("Synthetic fault injection only; no AI agents executed.")
+        if source_mode:
+            print("Curated source mutation calibration; no AI agents executed.")
+        else:
+            print("Synthetic fault injection only; no AI agents executed.")
         if args.out:
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
+        if source_mode:
+            full = report["summary"]["full"]
+            return int(not full["correct_candidate_passes"] or full["detected"] != full["total_faults"])
         return 0
     report = check(validate if args.candidate == "correct" else lambda i: candidate(args.candidate, i))
     print(json.dumps(report, indent=2))

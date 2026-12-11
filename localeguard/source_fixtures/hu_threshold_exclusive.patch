@@ -1,0 +1,11 @@
+--- a/localeguard/rules.py
++++ b/localeguard/rules.py
+@@ -32,7 +32,7 @@
+     if invoice.country == "HU":
+         if invoice.currency != "HUF":
+             errors.append("invalid_currency")
+-        if new_policy and finite and invoice.amount >= Decimal("100000") and not invoice.customer_id.strip():
++        if new_policy and finite and invoice.amount > Decimal("100000") and not invoice.customer_id.strip():
+             errors.append("missing_customer_id")
+     elif invoice.country == "DE":
+         if invoice.currency != "EUR":

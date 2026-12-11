@@ -38,6 +38,14 @@ Python callers pass an `Invoice` with a `Decimal` amount and string fields. Malf
 
 These are **curated output-level fault injections**, not actual patches produced by an AI agent. The limited suite is illustrative and is not a measured representation of how Codex works. The full suite was deliberately constructed to cover these defects; scores are not generalization or productivity claims. See the [machine-readable report](results/seeded-baseline.json).
 
+### Source mutation calibration
+
+With Git installed, run `python -m localeguard source-benchmark --out /tmp/localeguard-source.json`.
+This replays six bundled unified diffs against frozen validator source. The smoke
+suite detects 0/6 and the acceptance suite detects 6/6. Both accept the unmodified
+reference. Only the bundled, digest-checked artifacts are executable through
+this command. [Source calibration report](results/source-calibration.json)
+
 ## Demonstration
 
 A synthetic ticket requires customer IDs on Hungarian invoices at or above a fictional threshold. German and Czech invoice validation must remain unchanged.

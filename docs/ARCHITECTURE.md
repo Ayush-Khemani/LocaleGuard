@@ -1,13 +1,14 @@
 # Architecture
 
-Current design: pure validator -> independent fixture evaluator -> JSON report -> CLI exit code. The seeded mutation module wraps the reference validator to emulate specific faulty outputs; it does not mutate source files. This is a deliberate minimal calibration design.
+The CLI runs a pure validator against independent fixture expectations and writes a JSON report. The output-level calibration wraps the reference validator to emulate specific faults. The source calibration changes the validator itself using a fixed catalog of unified diffs.
 
 ## Boundaries
 - `rules.py` defines domain logic and the typed input record. `validate` raises `TypeError` on a malformed record or field. A well-typed invoice receives an ordered tuple of domain errors, including `invalid_amount` for any nonfinite Decimal. Unsupported countries short-circuit domain validation. JSON parsing remains future work.
 - `oracle.py`: requirements-derived fixture outcomes; keep separate from implementation. Fixture ordering of error codes is part of the current contract.
 - `mutations.py`: trusted, curated output defects for calibration only.
 - `evaluate.py` compares expected and actual error tuples. It reports exceptions by type and rejects malformed return values with `invalid_candidate_result`.
-- `cli.py`: known candidate IDs only, no dynamic imports or shell commands supplied by users.
+- `source_calibration.py` verifies the bundled catalog, frozen source, patches and resulting source by SHA-256. It applies each patch from the same base in a fresh temporary directory. It adapts the independent evaluator's invoice record to the frozen candidate's typed record.
+- `cli.py` accepts built-in candidate IDs and output paths. The source command runs bundled calibration only.
 
 ## Future isolation design
 Use a disposable workspace per trial with the frozen source snapshot and visible tests. A separately managed evaluator holds expected outputs and executes the reviewed candidate with minimal filesystem permissions, no secrets, no network, resource/time limits and explicit operator approval. Export only a structured result and sanitized diff. Do not assume a subprocess alone is a security sandbox. Document the threat model before building a runner.

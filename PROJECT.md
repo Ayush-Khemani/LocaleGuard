@@ -16,6 +16,7 @@ An engineer selects a versioned synthetic ticket, creates a candidate patch, and
 - CLI `benchmark [--out FILE]` and `check [--candidate NAME]` with detailed failures and stable exit codes.
 - No network, database, LLM invocation or patch executor. No API credentials.
 - Five versioned candidate-change specifications share a frozen base. Their examples are visible requirements for future study arms. [Synthetic change tickets](examples/README.md)
+- A separate source benchmark replays six bundled unified diffs, validates artifact digests and measures the same public fixture suites. Git is required for this command.
 
 ## Non-goals
 Real tax compliance, SAP integration, ABAP replacement, automated legal advice, production financial processing, proving SAP has a defect, autonomous deployment, or a generic chatbot. A web dashboard is optional and deferred until measurement works.

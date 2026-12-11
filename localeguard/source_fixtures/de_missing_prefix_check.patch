@@ -1,0 +1,11 @@
+--- a/localeguard/rules.py
++++ b/localeguard/rules.py
+@@ -37,8 +37,6 @@
+     elif invoice.country == "DE":
+         if invoice.currency != "EUR":
+             errors.append("invalid_currency")
+-        if not invoice.reference.startswith("DE-"):
+-            errors.append("invalid_reference_prefix")
+     elif invoice.country == "CZ":
+         if invoice.currency != "CZK":
+             errors.append("invalid_currency")

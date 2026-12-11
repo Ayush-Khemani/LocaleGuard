@@ -3,6 +3,15 @@
 ## Calibration versus empirical experiment
 The shipped report is a deterministic check of deliberately seeded output defects. The smoke suite has three handpicked cases; the full suite has twenty. This establishes that the oracle can detect those particular simulated behaviors. It does not show real AI-generated defects, test generalization or time savings.
 
+The separate source report exercises six reviewed omissions or changes in the
+validator itself. Patches are ordinary unified text diffs with paths relative
+to the repository root and `a/` and `b/` prefixes. The manifest identifies
+the frozen commit, selected source file digest, and each patch and result
+digest. All six start from the same source and are evaluated against the same
+public LG-001 cases. Treat 0/6 smoke and 6/6 full as results for this catalog.
+Some faults overlap conceptually with the output-level benchmark and the two
+counts should not be pooled. [Artifact manifest](../localeguard/source_fixtures/manifest.json)
+
 ## Proposed matched study (not run)
 1. Create at least 4–6 versioned synthetic tickets across several locale changes, including threshold, shared rounding, reference parsing and cross-country isolation. Each starts from a frozen base commit and contains explicit acceptance criteria.
 2. Have a separate reviewer prepare oracle cases and holdouts. Freeze hashes before agent runs. Store holdouts outside each agent workspace, restrict access, and record public-data contamination risk. Do not tune the holdout after observing treatment results.

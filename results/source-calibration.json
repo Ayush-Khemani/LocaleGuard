@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "experiment": "curated_source_mutation",
+  "ai_runs": 0,
+  "provenance": {
+    "schema_version": 1,
+    "ticket": "LG-001",
+    "base_commit": "cbeb57afcd164615b510a4348592354b8ede14ed",
+    "base_sha256": "0b9706ef457e538cc0b87baba7f879f7ae8489ddf2325c26f349fbce0b0e4bd3",
+    "mutants": [
+      {
+        "name": "hu_threshold_exclusive",
+        "patch_sha256": "f367bd29b4dc46086c616a016ddea8628030c29b98e53b92d81b8daf6e3cbea2",
+        "source_sha256": "00b224b17f35ec579a1474b8eb402a54db7c9d5efd73a9ffe33e4ecd5c7375a2"
+      },
+      {
+        "name": "hu_threshold_lowered",
+        "patch_sha256": "9a35a0b96548d632db40e39b6d1d8cb78c13df7762274d2d689004cd6b2ad3d9",
+        "source_sha256": "eebd662b3fe725da492c31febda78fe4a3f69280d352621f263e73064f52685d"
+      },
+      {
+        "name": "de_customer_id_leak",
+        "patch_sha256": "df8877274dab5a957f4e3453ae8ba69727142ac9702295105ccdb11b4bca7f89",
+        "source_sha256": "a79afeb3a0c46078ad989cb9dc3c780c788790112a32d06b70ebad84a09ab1fa"
+      },
+      {
+        "name": "de_missing_prefix_check",
+        "patch_sha256": "882d6b4a6636e39bb8a9bd162c8c69a43c39014495fa0fe46c1561bffc0d36e1",
+        "source_sha256": "32ce739da63b914c6a4edf69af60206c0bc49e6b8d155181cf80e03bbc42fb65"
+      },
+      {
+        "name": "cz_missing_length_check",
+        "patch_sha256": "cc1c971c9288838174070f39a6159ddfddd252ec278029b78735b68540a5f06b",
+        "source_sha256": "22141b790288be6641f8fcde87f59a2f5b0dd804fbe077f494ef22695e8a5ae4"
+      },
+      {
+        "name": "shared_zero_accepted",
+        "patch_sha256": "c161faa907a61211ec8b980447609f114857fff36e0ad89ac2e5bc45d1877df5",
+        "source_sha256": "623bac5a285ab5ae09b9f9780b07994690bdd2c422c842064d24a8aadb18bb27"
+      }
+    ]
+  },
+  "summary": {
+    "smoke": {
+      "detected": 0,
+      "total_faults": 6,
+      "mutation_score": 0.0,
+      "correct_candidate_passes": true
+    },
+    "full": {
+      "detected": 6,
+      "total_faults": 6,
+      "mutation_score": 1.0,
+      "correct_candidate_passes": true
+    }
+  },
+  "candidates": [
+    {
+      "candidate": "correct",
+      "seeded_fault": false,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 20,
+        "failures": []
+      }
+    },
+    {
+      "candidate": "hu_threshold_exclusive",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 18,
+        "failures": [
+          {
+            "case": "hu-boundary",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          },
+          {
+            "case": "hu-whitespace",
+            "country": "HU",
+            "expected": [
+              "missing_customer_id"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "hu_threshold_lowered",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "hu-below",
+            "country": "HU",
+            "expected": [],
+            "actual": [
+              "missing_customer_id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "de_customer_id_leak",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "de-high",
+            "country": "DE",
+            "expected": [],
+            "actual": [
+              "missing_customer_id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "de_missing_prefix_check",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "de-prefix",
+            "country": "DE",
+            "expected": [
+              "invalid_reference_prefix"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "cz_missing_length_check",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "cz-short",
+            "country": "CZ",
+            "expected": [
+              "short_reference"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "shared_zero_accepted",
+      "seeded_fault": true,
+      "smoke": {
+        "cases": 3,
+        "passed": 3,
+        "failures": []
+      },
+      "full": {
+        "cases": 20,
+        "passed": 19,
+        "failures": [
+          {
+            "case": "zero",
+            "country": "HU",
+            "expected": [
+              "invalid_amount"
+            ],
+            "actual": []
+          }
+        ]
+      }
+    }
+  ]
+}

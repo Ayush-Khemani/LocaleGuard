@@ -1,0 +1,11 @@
+--- a/localeguard/rules.py
++++ b/localeguard/rules.py
+@@ -39,6 +39,8 @@
+             errors.append("invalid_currency")
+         if not invoice.reference.startswith("DE-"):
+             errors.append("invalid_reference_prefix")
++        if new_policy and finite and invoice.amount >= Decimal("100000") and not invoice.customer_id.strip():
++            errors.append("missing_customer_id")
+     elif invoice.country == "CZ":
+         if invoice.currency != "CZK":
+             errors.append("invalid_currency")
