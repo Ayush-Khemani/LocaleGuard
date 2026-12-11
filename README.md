@@ -75,6 +75,8 @@ docs/                      Research, architecture, evaluation and agent handoff
 
 ## Where this is going
 
+Five versioned study tickets define visible acceptance requirements for future trials. [Synthetic change tickets](examples/README.md)
+
 - **v0.1** Offline synthetic validator, explicit oracle, fault injection, CLI, reproducible report (implemented).
 - **v0.2** Real source-level mutations, independently reviewed test fixture bundles, isolated candidate workspaces, diff analysis and patch verification.
 - **v0.3** Matched-budget real Codex experiments on multiple held-out change tasks with recorded provenance and failure analysis.
