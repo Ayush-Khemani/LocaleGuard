@@ -49,6 +49,8 @@ this command. [Source calibration report](results/source-calibration.json)
 The report compares each candidate with the original policy and the ticket's
 expected outcomes. It identifies missed HU changes and observed regressions
 in unaffected locales, including the bundled DE customer-ID leak.
+Add `--details` to see per-locale counts, patch paths and case outcomes in
+the terminal. The option can be combined with `--out`.
 
 ## Demonstration
 

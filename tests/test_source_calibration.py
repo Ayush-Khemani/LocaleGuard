@@ -106,3 +106,21 @@ class SourceCalibrationTests(unittest.TestCase):
             capture_output=True,
         )
         self.assertEqual(rejected.returncode, 2)
+
+    @unittest.skipUnless(shutil.which("git"), "source calibration requires Git")
+    def test_details_show_patch_locale_and_case_with_unchanged_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "report.json"
+            command = [sys.executable, "-m", "localeguard", "source-benchmark", "--out", str(path)]
+            summary = subprocess.run(command, capture_output=True, check=True, text=True)
+            report = path.read_bytes()
+            detailed = subprocess.run([*command, "--details"], capture_output=True, check=True, text=True)
+            self.assertEqual(path.read_bytes(), report)
+        self.assertNotIn("de-high", summary.stdout)
+        self.assertIn("localeguard/source_fixtures/de_customer_id_leak.patch", detailed.stdout)
+        self.assertIn("DE (unaffected, 5 cases)  4 unchanged, 1 unintended change", detailed.stdout)
+        self.assertIn(
+            "de-high (unintended change)  before [no errors]"
+            "  expected [no errors]  actual [missing_customer_id]",
+            detailed.stdout,
+        )

@@ -14,11 +14,11 @@ Statuses: DONE, READY, IN_PROGRESS, BLOCKED, TODO. Only work on READY items or e
 | LG-008 | P1 | TODO | Pre-register matched agent experiment | Depends LG-003/005/006; choose actual model/settings, prompts, repetitions and budget, review before runs |
 | LG-009 | P1 | BLOCKED | Execute real Codex trials | Requires LG-008, user authorization, actual access/approved spend; no simulated substitution |
 | LG-010 | P1 | TODO | Publish results with raw evidence and limitations | Depends LG-009; include all trials, denominators, failure types, sanitized logs |
-| LG-011 | P2 | READY | Human-friendly diff/report renderer | LG-007 complete. Show per-locale counts and before, expected and actual case outcomes in the terminal |
-| LG-012 | P1 | TODO | Reproduction and OSS release review | Independent clean clone run, license/name review, CI, no secrets; explicit approval to publish |
+| LG-011 | P2 | DONE | Human-friendly diff/report renderer | `source-benchmark --details` renders locale counts and before, expected and actual case outcomes |
+| LG-012 | P1 | READY | Reproduction and OSS release review | Run local preflight. Release requires independent clean clone reproduction, license/name review, CI and explicit approval |
 
 ## Next session
-Start LG-011. Candidate execution and private holdout creation remain gated on their documented prerequisites.
+Run the LG-012 local reproduction preflight. Candidate execution and private holdout creation remain gated on their documented prerequisites.
 
 ## Release gates
 - v0.2: true source-level patch verification plus held-out tests and isolation review.

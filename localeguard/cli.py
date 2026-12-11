@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 from .evaluate import benchmark, check
 from .mutations import MUTANTS, candidate
+from .reporting import render_source_details
 from .rules import validate
 from .source_calibration import CalibrationError, source_benchmark
 
@@ -16,6 +17,7 @@ def main(argv=None):
     b.add_argument("--out", type=Path)
     source = sub.add_parser("source-benchmark", help="compare fixture suites on bundled source mutations")
     source.add_argument("--out", type=Path)
+    source.add_argument("--details", action="store_true", help="show locale impact and case outcomes")
     c = sub.add_parser("check", help="verify the reference or a curated candidate")
     c.add_argument("--candidate", choices=("correct", *MUTANTS), default="correct")
     args = p.parse_args(argv)
@@ -30,6 +32,9 @@ def main(argv=None):
             print(f"{mode:5} {s['detected']}/{s['total_faults']} seeded faults detected ({s['mutation_score']:.1%})")
         if source_mode:
             print("Curated source mutation calibration; no AI agents executed.")
+            if args.details:
+                print()
+                print(render_source_details(report))
         else:
             print("Synthetic fault injection only; no AI agents executed.")
         if args.out:

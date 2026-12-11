@@ -32,9 +32,14 @@ Implemented synthetic invoice validator, explicit acceptance fixture suite, cura
 - Added `localeguard/impact.py` and source report schema 2. Compared public fixture results with the frozen pre-change policy and independent oracle, recorded per-locale outcomes and stable public oracle provenance. The source reference has three intended HU changes. The exclusive threshold misses two of them. The DE ID leak causes one unintended change in an unaffected locale.
 - `python -m unittest discover -s tests -v` passed 17/17 on Python 3.12.14. Source report generation exited 0 with smoke 0/6 and full 6/6. The original report remained byte-identical with smoke 1/12 and full 12/12. `git diff --check` exited 0.
 
+## 2026-12-11 — LG-011 DONE
+
+- Added `source-benchmark --details` in `localeguard/cli.py` and `localeguard/reporting.py`. The terminal view shows patch paths, locale counts and before, expected and actual case outcomes, omitting duplicate intended case details from mutant rows. A browser UI was unnecessary for this report.
+- `python -m unittest discover -s tests -v` passed 18/18 on Python 3.12.14. Viewed the terminal output and verified the DE leak appeared with all three outputs. Comparing JSON with and without `--details` returned exit 0. Both benchmark denominators and artifact contents were preserved. `git diff --check` exited 0.
+
 ## Next task
 
-LG-011 is READY. Add a concise terminal view of locale counts and relevant before, expected and actual output for reviewers. LG-005 requires an explicitly approved candidate execution boundary. LG-006 requires an independent fixture author/reviewer and private storage outside candidate workspaces.
+LG-012 has a local reproduction preflight ready. Run a clean clone and package check, then record any remaining independent reproduction and owner approval conditions. LG-005 requires an explicitly approved candidate execution boundary. LG-006 requires an independent fixture author/reviewer and private storage outside candidate workspaces.
 
 ## Blockers / decisions
 - Real Codex trials require approved execution environment, budget and frozen experiment protocol. This runtime did not invoke Codex.
