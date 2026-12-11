@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review before-and-after XRechnung e-invoice validation results produced by KoSIT.">
+  <title>LocaleGuard · XRechnung Review</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell nav">
+      <a class="brand" href="/">Locale<span>Guard</span></a>
+      <a href="#workflow">Run locally</a>
+    </div>
+    <div class="shell hero">
+      <p class="eyebrow">German e-invoice release review</p>
+      <h1>See which invoices broke after a change.</h1>
+      <p>Inspect before-and-after XRechnung decisions, failed rule IDs and XML locations from the KoSIT validator.</p>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="review" aria-labelledby="review-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Report explorer</p><h2 id="review-title">Compare outcomes</h2></div>
+        <label class="file-button">Open local report<input type="file" id="file" accept=".json,application/json"></label>
+      </div>
+      <div class="tabs" aria-label="Public examples">
+        <button type="button" class="selected" data-example="batch" aria-pressed="true">Batch regression</button>
+        <button type="button" data-example="generator" aria-pressed="false">Generator repair</button>
+      </div>
+      <p id="status" role="status">Loading the public batch report…</p>
+      <div id="metrics" class="metrics"></div>
+      <div class="report-grid">
+        <div class="case-panel">
+          <h3>Invoice cases</h3>
+          <div id="cases"></div>
+        </div>
+        <article class="detail" aria-labelledby="case-title">
+          <div class="detail-heading"><h3 id="case-title">Case details</h3><span id="transition"></span></div>
+          <div id="sides" class="sides"></div>
+        </article>
+      </div>
+      <p id="engine" class="engine"></p>
+    </section>
+    <section id="workflow" class="workflow">
+      <h2>Check your own batch</h2>
+      <p>Run KoSIT locally using Python 3.11+ and Java 11+. Use the same XML filename for each before-and-after case. Then open the generated <code>report.json</code> above. The browser reads that file on your device.</p>
+      <pre><code>python -m localeguard xrechnung-setup --toolchain private/kosit
+python -m localeguard xrechnung-compare --toolchain private/kosit \
+  --before before --after after --out private/review</code></pre>
+      <a href="https://github.com/Ayush-Khemani/LocaleGuard/blob/main/docs/XRECHNUNG.md">Read the setup guide on GitHub</a>
+    </section>
+  </main>
+  <footer class="shell">Independent project. The hosted examples use public KoSIT test invoices fetched and validated during the build.</footer>
+</body>
+</html>

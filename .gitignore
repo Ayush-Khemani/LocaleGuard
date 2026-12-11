@@ -15,3 +15,6 @@ results/private/
 .agent-runs/
 .holdout/
 .DS_Store
+
+.vercel/
+web/dist/

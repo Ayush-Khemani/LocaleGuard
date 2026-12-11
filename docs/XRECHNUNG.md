@@ -95,3 +95,14 @@ in `PEPPOL-EN16931-R008`. The generator preserves the relevant prefixes
 so serialization does not introduce a second fault. The harness runs only
 its bundled, reviewed patch. The exercise and its fix are public controls,
 and no model was involved in this result.
+
+## Hosted report review
+
+The Vercel site runs both public examples during its build and publishes
+their normalized reports. Visitors can switch between those examples
+and open a report from their own local run. Opening a local report does
+not upload it. The CLI handles XML validation and raw report retention.
+
+Run `python3 -m web.build` to build the same application locally.
+The output is `web/dist`. The build uses installed Java when available
+and verifies a pinned Temurin Linux x86-64 JRE when it needs to fetch one.
