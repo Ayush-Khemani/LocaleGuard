@@ -12,6 +12,10 @@ The CLI runs a pure validator against independent fixture expectations and write
 - `cli.py` accepts built-in candidate IDs and output paths. The source command runs bundled calibration only.
 
 ## Future isolation design
+
+The host-side request and scoring protocol now keeps acceptance expectations
+outside the worker payload. The isolated execution backend is still pending.
+[Protocol and runtime acceptance](EXTERNAL_EVALUATION.md)
 Use a disposable workspace per trial with the frozen source snapshot and visible tests. A separately managed evaluator holds expected outputs and executes the reviewed candidate with minimal filesystem permissions, no secrets, no network, resource/time limits and explicit operator approval. Export only a structured result and sanitized diff. Do not assume a subprocess alone is a security sandbox. Document the threat model before building a runner.
 
 ## Design tradeoffs

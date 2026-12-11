@@ -26,6 +26,10 @@ within a targeted locale. Evaluation errors carry no observed behavior.
 These counts apply only to the fixture inputs in the report.
 
 ## Proposed matched study (not run)
+
+The [pilot draft](PILOT_DRAFT.md) records the proposed first operational round.
+See the [external evaluation protocol](EXTERNAL_EVALUATION.md) for private
+fixture review, worker messages and runtime acceptance evidence.
 1. Create at least 4–6 versioned synthetic tickets across several locale changes, including threshold, shared rounding, reference parsing and cross-country isolation. Each starts from a frozen base commit and contains explicit acceptance criteria.
 2. Have a separate reviewer prepare oracle cases and holdouts. Freeze hashes before agent runs. Store holdouts outside each agent workspace, restrict access, and record public-data contamination risk. Do not tune the holdout after observing treatment results.
 3. Define two arms: baseline = same agent with ticket, repository and ordinary visible tests; treatment = same agent plus LocaleGuard visible verification context and workflow. Give both arms identical time/token limits, model, tools, task commit and comparable visible requirements. If treatment receives extra information, describe that explicitly.

@@ -11,3 +11,12 @@ Start with trusted curated faulty functions. Label results honestly. Move to sou
 
 ## ADR-004 — repository-based state (accepted)
 Track durable specs, queue and progress in Git rather than relying on chat memory. Public release and remote synchronization require owner authorization. Proposed license MIT, final ownership review pending.
+
+## ADR-005 — separate worker inputs from the trusted oracle (accepted)
+
+The worker receives ordered invoice inputs after submission. The trusted
+evaluator retains IDs, expected codes and the fixture digest, and validates
+the recorded response before scoring. The protocol is separate from the
+runtime so its tests require only trusted public fixtures. The runtime
+must independently enforce isolation and bound resources during output
+capture. [External evaluation](EXTERNAL_EVALUATION.md)

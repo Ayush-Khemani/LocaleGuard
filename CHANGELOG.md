@@ -6,6 +6,7 @@
 - Reproduce six curated source mutations from digest-checked unified diffs with `source-benchmark`.
 - Report observed changes by locale against the original policy and ticket expectations.
 - Show per-locale counts, patch paths and case outcomes with `source-benchmark --details`.
+- Add a digest-checked holdout format and CLI commands to prepare inputs and score external worker responses.
 
 ## 0.1.0 — 2026-12-11 (unreleased)
 - Initial synthetic financial validator, independent acceptance cases and curated output-level fault injection.

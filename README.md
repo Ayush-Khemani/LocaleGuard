@@ -52,6 +52,10 @@ in unaffected locales, including the bundled DE customer-ID leak.
 Add `--details` to see per-locale counts, patch paths and case outcomes in
 the terminal. The option can be combined with `--out`.
 
+The `holdout-request` and `score-holdout` commands prepare worker inputs and
+score recorded responses while keeping expected outcomes on the evaluator side.
+Running candidate code requires a separate approved runtime. [External evaluation](docs/EXTERNAL_EVALUATION.md)
+
 ## Demonstration
 
 A synthetic ticket requires customer IDs on Hungarian invoices at or above a fictional threshold. German and Czech invoice validation must remain unchanged.

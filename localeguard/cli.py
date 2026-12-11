@@ -4,10 +4,26 @@ import json
 from pathlib import Path
 import sys
 from .evaluate import benchmark, check
+from .external_evaluation import EvaluationBatch, MAX_RESPONSE_BYTES, ProtocolError
 from .mutations import MUTANTS, candidate
 from .reporting import render_source_details
 from .rules import validate
 from .source_calibration import CalibrationError, source_benchmark
+
+
+def _holdout_command(args: argparse.Namespace) -> int:
+    try:
+        batch = EvaluationBatch.from_holdout(args.holdout.read_bytes(), args.sha256)
+        if args.command == "holdout-request":
+            print(batch.request().decode("utf-8"))
+            return 0
+        with args.response.open("rb") as response:
+            report = batch.score(response.read(MAX_RESPONSE_BYTES + 1))
+    except (OSError, ProtocolError) as exc:
+        print(f"Holdout evaluation failed: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(report, indent=2))
+    return int(bool(report["failures"]))
 
 
 def main(argv=None):
@@ -20,7 +36,15 @@ def main(argv=None):
     source.add_argument("--details", action="store_true", help="show locale impact and case outcomes")
     c = sub.add_parser("check", help="verify the reference or a curated candidate")
     c.add_argument("--candidate", choices=("correct", *MUTANTS), default="correct")
+    request = sub.add_parser("holdout-request", help="export invoice inputs for an external worker")
+    score = sub.add_parser("score-holdout", help="score a recorded worker response locally")
+    score.add_argument("--response", type=Path, required=True)
+    for parser in (request, score):
+        parser.add_argument("--holdout", type=Path, required=True)
+        parser.add_argument("--sha256", required=True, help="frozen SHA-256 of the holdout artifact")
     args = p.parse_args(argv)
+    if args.command in {"holdout-request", "score-holdout"}:
+        return _holdout_command(args)
     if args.command in {"benchmark", "source-benchmark"}:
         source_mode = args.command == "source-benchmark"
         try:

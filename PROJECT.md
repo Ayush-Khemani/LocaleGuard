@@ -17,6 +17,7 @@ An engineer selects a versioned synthetic ticket, creates a candidate patch, and
 - No network, database, LLM invocation, external candidate runner or API credentials.
 - Five versioned candidate-change specifications share a frozen base. Their examples are visible requirements for future study arms. [Synthetic change tickets](examples/README.md)
 - A separate source benchmark replays six bundled unified diffs, validates artifact digests and measures the same public fixture suites. Git is required for this command.
+- The external evaluation protocol prepares holdout inputs and scores recorded worker responses. Candidate execution and private trial fixtures remain pending.
 
 ## Non-goals
 Real tax compliance, SAP integration, ABAP replacement, automated legal advice, production financial processing, proving SAP has a defect, autonomous deployment, or a generic chatbot. A web dashboard is optional and deferred until measurement works.
